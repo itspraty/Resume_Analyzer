@@ -1,0 +1,500 @@
+@import "tailwindcss";
+
+* {
+  font-family: "Inter", sans-serif;
+}
+
+/* Custom gradient classes for repeating patterns */
+.bg-main-gradient {
+  @apply bg-gradient-to-br from-rose-950 via-slate-950 to-orange-950;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Animated gradient background */
+.bg-main-gradient::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 20% 50%, rgba(255, 99, 99, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+  animation: slowDrift 20s ease-in-out infinite;
+}
+
+@keyframes slowDrift {
+  0%, 100% { transform: translate(0, 0); opacity: 0.5; }
+  50% { transform: translate(5%, 5%); opacity: 0.8; }
+}
+
+/* Card background gradients */
+.bg-card-gradient {
+  @apply bg-gradient-to-br from-slate-800/60 to-slate-700/40;
+  backdrop-filter: blur(10px);
+}
+
+.bg-card-gradient-hover {
+  @apply hover:border-slate-500/70 hover:shadow-lg hover:shadow-slate-500/10;
+}
+
+/* Section card with full styling */
+.section-card {
+  @apply bg-gradient-to-br from-slate-800/60 to-slate-700/40 rounded-2xl p-6 border border-slate-600/50 transition-all duration-500;
+  backdrop-filter: blur(8px);
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.section-card:hover {
+  @apply border-slate-500/70 shadow-xl shadow-slate-500/20;
+  transform: translateY(-4px);
+}
+
+/* Upload area styling */
+.upload-area {
+  @apply bg-slate-800/50 rounded-xl p-4 sm:p-6 lg:p-8 max-w-xl mx-auto backdrop-blur border border-rose-700 shadow-md shadow-rose-700 hover:shadow-rose-400 hover:shadow-2xl transition duration-500;
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 5px rgba(244, 63, 94, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(244, 63, 94, 0.6); }
+}
+
+.upload-zone {
+  @apply text-center p-4 sm:p-6 lg:p-8 border-2 border-dashed border-rose-400/30 rounded-lg;
+  transition: all 0.3s ease;
+}
+
+.upload-zone:hover {
+  @apply border-rose-400/60 bg-rose-500/5;
+  transform: scale(1.02);
+}
+
+/* Button gradients */
+.btn-primary {
+  @apply px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-rose-500 to-orange-500 text-white font-semibold rounded-lg cursor-pointer transition-all duration-300 text-base sm:text-lg;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn-primary:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn-primary:hover {
+  @apply opacity-90 shadow-lg shadow-rose-500/50;
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  @apply px-4 py-2 bg-red-500/20 text-red-300 rounded-xl border border-red-500/30 hover:bg-red-500/30 transition-all duration-300 text-lg cursor-pointer;
+}
+
+.btn-secondary:hover {
+  @apply shadow-lg shadow-red-500/30;
+  transform: translateY(-2px);
+}
+
+/* Score card styling */
+.score-card {
+  @apply bg-gradient-to-br from-rose-500/30 via-orange-600/20 to-amber-900/40 rounded-2xl p-6 sm:p-8 border border-rose-500/20 shadow-lg hover:shadow-xl transition-all duration-500;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Progress bar base */
+.progress-bar {
+  @apply w-full h-5 bg-slate-700/50 rounded-full overflow-hidden border border-slate-600/30;
+}
+
+.progress-bar-small {
+  @apply w-full h-4 bg-slate-700/50 rounded-full overflow-hidden border border-slate-600/30;
+}
+
+/* Animated progress bar fill */
+.progress-bar > div, .progress-bar-small > div {
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-bar > div::after, .progress-bar-small > div::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Icon container */
+.icon-container {
+  @apply w-10 h-10 rounded-full flex items-center justify-center;
+  transition: all 0.3s ease;
+}
+
+.icon-container:hover {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.icon-container-lg {
+  @apply w-12 h-12 rounded-full flex items-center justify-center;
+  transition: all 0.3s ease;
+}
+
+.icon-container-lg:hover {
+  transform: scale(1.15) rotate(10deg);
+}
+
+.icon-container-xl {
+  @apply w-16 h-16 rounded-2xl flex items-center justify-center border;
+  transition: all 0.3s ease;
+}
+
+.icon-container-xl:hover {
+  transform: scale(1.1) rotate(3deg);
+  @apply shadow-lg;
+}
+
+/* Feature card gradients */
+.feature-card-green {
+  @apply relative bg-gradient-to-br from-green-500/10 to-green-600/5 border border-green-500/30 p-6 rounded-2xl text-center transition-all duration-500 hover:scale-105 hover:shadow-xl hover:shadow-green-500/30 hover:border-green-400/50;
+  overflow: hidden;
+}
+
+.feature-card-green::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(34, 197, 94, 0.1), transparent);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.feature-card-green:hover::before {
+  opacity: 1;
+  animation: rotate 4s linear infinite;
+}
+
+.feature-card-orange {
+  @apply relative bg-gradient-to-br from-orange-500/10 to-orange-600/5 border border-orange-500/30 p-6 rounded-2xl text-center transition-all duration-500 hover:scale-105 hover:shadow-xl hover:shadow-orange-500/30 hover:border-orange-400/50;
+  overflow: hidden;
+}
+
+.feature-card-orange::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.1), transparent);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.feature-card-orange:hover::before {
+  opacity: 1;
+  animation: rotate 4s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Info box gradients */
+.info-box-cyan {
+  @apply bg-gradient-to-r from-cyan-500/10 to-cyan-600/5 rounded-xl border border-cyan-500/20 p-4;
+  transition: all 0.3s ease;
+}
+
+.info-box-cyan:hover {
+  @apply border-cyan-400/40 shadow-md shadow-cyan-500/20;
+  transform: translateX(5px);
+}
+
+.info-box-emerald {
+  @apply bg-gradient-to-r from-emerald-500/10 to-emerald-600/5 rounded-xl border border-emerald-500/20 p-4;
+  transition: all 0.3s ease;
+}
+
+.info-box-emerald:hover {
+  @apply border-emerald-400/40 shadow-md shadow-emerald-500/20;
+  transform: translateX(5px);
+}
+
+/* Sunset Coral Info Box - NEW (replaces violet/purple) */
+.info-box-coral {
+  @apply bg-gradient-to-r from-rose-500/10 to-orange-500/10 rounded-xl border border-rose-500/20 p-4;
+  transition: all 0.3s ease;
+}
+
+.info-box-coral:hover {
+  @apply border-rose-400/40 shadow-md shadow-rose-500/20;
+  transform: translateX(5px);
+}
+
+/* Keyword tag styling */
+.keyword-tag {
+  @apply px-4 py-2 bg-gradient-to-r from-rose-500/20 to-orange-500/20 text-rose-300 rounded-xl border border-rose-500/30 font-medium transition-all duration-300 cursor-pointer;
+  animation: fadeInScale 0.3s ease-out;
+}
+
+.keyword-tag:hover {
+  @apply scale-110 bg-rose-500/40 border-rose-400/60 shadow-lg shadow-rose-500/30 text-rose-100;
+  transform: translateY(-3px) scale(1.1);
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* List item styling */
+.list-item-green {
+  @apply flex items-start gap-2 bg-green-500/10 rounded-lg px-3 py-2 border border-green-500/20 transition-all duration-300;
+}
+
+.list-item-green:hover {
+  @apply bg-green-500/20 border-green-400/40 shadow-md shadow-green-500/20;
+  transform: translateX(8px);
+}
+
+.list-item-orange {
+  @apply flex items-start gap-2 bg-orange-500/10 rounded-lg px-3 py-2 border border-orange-500/20 transition-all duration-300;
+}
+
+.list-item-orange:hover {
+  @apply bg-orange-500/20 border-orange-400/40 shadow-md shadow-orange-500/20;
+  transform: translateX(8px);
+}
+
+.list-item-cyan {
+  @apply flex items-center gap-2 text-slate-200 text-sm transition-all duration-200;
+}
+
+.list-item-cyan:hover {
+  @apply text-cyan-300;
+  transform: translateX(5px);
+}
+
+.list-item-emerald {
+  @apply flex items-center gap-2 text-slate-200 text-sm transition-all duration-200;
+}
+
+.list-item-emerald:hover {
+  @apply text-emerald-300;
+  transform: translateX(5px);
+}
+
+/* Loading spinner */
+.loading-spinner {
+  @apply animate-spin w-10 h-10 sm:w-12 sm:h-12 border-4 border-rose-400/30 border-t-orange-400 rounded-full mx-auto mb-4;
+  animation: spin 0.8s linear infinite, glow 1.5s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes glow {
+  0%, 100% { filter: drop-shadow(0 0 2px rgba(244, 63, 94, 0.5)); }
+  50% { filter: drop-shadow(0 0 10px rgba(244, 63, 94, 0.8)); }
+}
+
+/* File info card */
+.file-info-card {
+  @apply bg-gradient-to-r from-slate-800/80 to-slate-700/60 rounded-3xl p-6 border border-slate-600/50 backdrop-blur-sm;
+  animation: slideInFromLeft 0.5s ease-out;
+}
+
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Summary box */
+.summary-box {
+  @apply bg-slate-700/30 rounded-xl p-4 border border-slate-600/30;
+  transition: all 0.3s ease;
+}
+
+.summary-box:hover {
+  @apply border-slate-400/50 shadow-md;
+  transform: scale(1.01);
+}
+
+/* Score status styling */
+.score-status-excellent {
+  @apply bg-green-500/20 text-green-300 border border-green-500/30;
+  animation: pulseGreen 2s ease-in-out infinite;
+}
+
+@keyframes pulseGreen {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+  50% { box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2); }
+}
+
+.score-status-good {
+  @apply bg-yellow-500/20 text-yellow-300 border border-yellow-500/30;
+  animation: pulseYellow 2s ease-in-out infinite;
+}
+
+@keyframes pulseYellow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0); }
+  50% { box-shadow: 0 0 0 4px rgba(234, 179, 8, 0.2); }
+}
+
+.score-status-improvement {
+  @apply bg-red-500/20 text-red-300 border border-red-500/30;
+  animation: pulseRed 2s ease-in-out infinite;
+}
+
+@keyframes pulseRed {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+  50% { box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.2); }
+}
+
+/* Progress bar colors */
+.progress-excellent {
+  @apply bg-gradient-to-r from-green-400 to-emerald-400;
+  animation: slideInLeft 1s ease-out;
+}
+
+.progress-good {
+  @apply bg-gradient-to-r from-yellow-400 to-orange-400;
+  animation: slideInLeft 1s ease-out;
+}
+
+.progress-improvement {
+  @apply bg-gradient-to-r from-red-400 to-pink-400;
+  animation: slideInLeft 1s ease-out;
+}
+
+@keyframes slideInLeft {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: inherit;
+    opacity: 1;
+  }
+}
+
+/* Global animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-800 rounded-full;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gradient-to-b from-rose-500 to-orange-500 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply from-rose-400 to-orange-400;
+}
+
+/* Glass morphism effect for cards */
+.glass-effect {
+  backdrop-filter: blur(12px);
+  background: rgba(15, 23, 42, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Hover lift effect */
+.hover-lift {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -12px rgba(0, 0, 0, 0.3);
+}
+
+/* Sunset Coral Section Header - NEW */
+.section-header-coral {
+  @apply flex items-center gap-3 mb-6;
+}
+
+.section-header-coral .icon-container {
+  @apply bg-rose-500/20;
+}
+
+.section-header-coral .icon-container span {
+  @apply text-rose-300;
+}
+
+.section-header-coral h2 {
+  @apply text-xl font-bold text-rose-400;
+}
+
+/* Sunset Coral Info Container - NEW */
+.info-container-coral {
+  @apply bg-gradient-to-r from-rose-500/10 to-orange-500/10 rounded-xl border border-rose-500/20 p-4;
+  transition: all 0.3s ease;
+}
+
+.info-container-coral:hover {
+  @apply border-rose-400/40 shadow-md shadow-rose-500/20;
+  transform: translateX(5px);
+}
